@@ -1,1 +1,922 @@
-file:///Users/mi/Downloads/2_year_chronological_bible_egw_reading_plan_2027_2028.html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Year Chronological Bible &amp; EGW Reading Plan (2027–2028)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Lora for editorial warmth -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sage: {
+              DEFAULT: '#2D5A4A',
+              light: '#3E7562',
+              dark: '#1E3F33',
+              soft: '#EBF3F0',
+            },
+            amber: {
+              gold: '#C89B3C',
+              soft: '#FBF5E6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2C2F2D;
+    }
+    .dark body {
+      background-color: #141816;
+      color: #E5E9E6;
+    }
+    /* Custom Checkbox */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      border: 2px solid #94A39D;
+      border-radius: 0.4rem;
+      background-color: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease-in-out;
+      flex-shrink: 0;
+    }
+    .dark .custom-checkbox {
+      border-color: #4A5B54;
+    }
+    .custom-checkbox:checked {
+      background-color: #2D5A4A;
+      border-color: #2D5A4A;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 100% 100%;
+    }
+    .dark .custom-checkbox:checked {
+      background-color: #3E7562;
+      border-color: #3E7562;
+    }
+    .custom-checkbox.egw-check:checked {
+      background-color: #C89B3C;
+      border-color: #C89B3C;
+    }
+    /* Subtle highlight when jumping to a day */
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(200, 155, 60, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(200, 155, 60, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 155, 60, 0); }
+    }
+    .highlight-card {
+      animation: pulseHighlight 1.6s ease-out 2;
+      border-color: #C89B3C !important;
+    }
+    /* Custom scrollbar for notes */
+    textarea::-webkit-scrollbar { width: 6px; }
+    textarea::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark textarea::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 bg-sage text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <svg class="w-4 h-4 text-amber-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-cream/90 dark:bg-[#141816]/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sage text-white flex items-center justify-center shadow-sm flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base sm:text-lg leading-tight text-sage dark:text-emerald-300">
+            2-Year Reading Plan
+          </h1>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Chronological Bible &amp; EGW • Jan 1, 2027 – Dec 31, 2028
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button id="backup-btn" title="Export / Import Backup" class="px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span class="hidden sm:inline">Backup</span>
+        </button>
+        <button id="theme-toggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" class="p-2 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-700 text-stone-700 dark:text-amber-gold transition">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Top Dashboard Summary -->
+    <section class="bg-white dark:bg-[#1C221F] rounded-2xl border border-stone-200/80 dark:border-stone-800 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-gold mb-1">Your Progress</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
+            <span id="overall-pct">0%</span> <span class="text-base font-sans font-normal text-stone-500 dark:text-stone-400">complete</span>
+          </h2>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-0.5">
+            <span id="completed-days" class="font-semibold text-stone-700 dark:text-stone-200">0</span> of 731 days completed
+          </p>
+        </div>
+
+        <!-- Streak + Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-soft dark:bg-amber-900/20 border border-amber-200/70 dark:border-amber-800/40">
+            <span class="text-lg">🔥</span>
+            <div class="leading-tight">
+              <p class="text-[10px] uppercase tracking-wider font-semibold text-amber-800 dark:text-amber-300">Streak</p>
+              <p class="text-sm font-bold text-amber-900 dark:text-amber-200"><span id="streak-count">0</span> days</p>
+            </div>
+          </div>
+
+          <button id="jump-today-btn" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-light text-white text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Jump to Today
+          </button>
+
+          <button id="next-unread-btn" class="px-4 py-2.5 rounded-xl bg-sage-soft dark:bg-stone-800 hover:bg-emerald-100 dark:hover:bg-stone-700 text-sage dark:text-emerald-300 text-sm font-medium transition flex items-center gap-1.5">
+            Next Unread
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div class="space-y-3.5">
+        <!-- Overall Bar -->
+        <div>
+          <div class="flex justify-between text-xs font-medium mb-1">
+            <span class="text-stone-600 dark:text-stone-300">Overall Plan (Bible + EGW)</span>
+            <span id="overall-count-label" class="text-stone-500 dark:text-stone-400">0 / 731 days</span>
+          </div>
+          <div class="w-full h-3 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+            <div id="overall-bar" class="h-full bg-gradient-to-r from-sage to-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Bible & EGW Sub-bars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span class="text-sage dark:text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sage dark:bg-emerald-400 inline-block"></span>
+                Bible Reading (1,189 chapters)
+              </span>
+              <span id="bible-count-label" class="text-stone-500 dark:text-stone-400">0 / 731</span>
+            </div>
+            <div class="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+              <div id="bible-bar" class="h-full bg-sage dark:bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span class="text-amber-gold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-gold inline-block"></span>
+                EGW Books (4,039 pages)
+              </span>
+              <span id="egw-count-label" class="text-stone-500 dark:text-stone-400">0 / 731</span>
+            </div>
+            <div class="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+              <div id="egw-bar" class="h-full bg-amber-gold rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtering & Navigation Bar -->
+    <section class="bg-white dark:bg-[#1C221F] rounded-2xl border border-stone-200/80 dark:border-stone-800 shadow-sm p-4 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Search -->
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="search-input" type="text" placeholder="Search book, date, day #..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-sage/40" />
+        </div>
+
+        <!-- Era / Book Filter -->
+        <select id="era-filter" class="w-full px-3 py-2 text-sm rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-sage/40">
+          <option value="all">All Books / Eras</option>
+          <option value="PP">Patriarchs &amp; Prophets (PP)</option>
+          <option value="PK">Prophets &amp; Kings (PK)</option>
+          <option value="DA_COL">Desire of Ages &amp; Object Lessons</option>
+          <option value="AA">Acts of the Apostles (AA)</option>
+          <option value="GC">The Great Controversy (GC)</option>
+        </select>
+
+        <!-- Month Selector -->
+        <select id="month-filter" class="w-full px-3 py-2 text-sm rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-sage/40">
+          <option value="all">All Months (2027–2028)</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select id="status-filter" class="w-full px-3 py-2 text-sm rounded-xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-sage/40">
+          <option value="all">Status: All Days</option>
+          <option value="remaining">Status: Remaining</option>
+          <option value="completed">Status: Completed</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-1 px-0.5">
+        <span id="results-count">Showing 731 days</span>
+        <button id="reset-filters-btn" class="text-sage dark:text-emerald-400 hover:underline font-medium">Reset filters</button>
+      </div>
+    </section>
+
+    <!-- Daily Cards Container -->
+    <section id="cards-container" class="space-y-3">
+      <!-- Dynamically rendered -->
+    </section>
+
+    <!-- Pagination / Load More -->
+    <div id="pagination-wrap" class="flex justify-center pt-2 pb-8">
+      <button id="load-more-btn" class="hidden px-6 py-2.5 rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-700 text-sm font-medium shadow-sm transition">
+        Show more days
+      </button>
+    </div>
+  </main>
+
+  <!-- Backup / Export-Import Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#1C221F] rounded-2xl max-w-md w-full p-6 border border-stone-200 dark:border-stone-700 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif font-bold text-lg text-stone-900 dark:text-stone-100">Backup &amp; Restore Progress</h3>
+        <button id="close-modal-btn" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-stone-600 dark:text-stone-400">
+        Your progress saves automatically in this browser. Use these tools to download a backup file or transfer your checkmarks and notes to another phone or computer.
+      </p>
+      <div class="space-y-2.5 pt-1">
+        <button id="export-json-btn" class="w-full py-2.5 px-4 rounded-xl bg-sage hover:bg-sage-light text-white text-sm font-medium transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Download Backup (.json)
+        </button>
+        <label class="w-full py-2.5 px-4 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-sm font-medium transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Restore from Backup (.json)
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="clear-progress-btn" class="w-full py-2 px-4 rounded-xl text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition">
+          Reset all checkmarks &amp; notes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Confirm Reset Modal (No confirm() used) -->
+  <div id="confirm-reset-modal" class="fixed inset-0 z-[60] hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#1C221F] rounded-2xl max-w-sm w-full p-5 border border-stone-200 dark:border-stone-700 shadow-xl space-y-4">
+      <h4 class="font-serif font-bold text-base text-stone-900 dark:text-stone-100">Reset all progress?</h4>
+      <p class="text-sm text-stone-600 dark:text-stone-400">This will clear all 731 days of checkmarks and notes from this browser. Consider downloading a backup first.</p>
+      <div class="flex gap-2 justify-end">
+        <button id="cancel-reset-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">Cancel</button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-lg text-sm font-medium bg-red-600 hover:bg-red-700 text-white">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 text-center text-xs text-stone-400 dark:text-stone-500">
+    2-Year Chronological Bible &amp; EGW Reading Plan • Jan 1, 2027 – Dec 31, 2028 (731 days) • Stored privately on your device
+  </footer>
+
+  <script>
+    /*************************************************************************
+     * 1. STORAGE KEYS & STATE
+     *************************************************************************/
+    const STORAGE_KEY = 'egw_bible_2yr_plan_2027_2028_v1';
+    const THEME_KEY = 'egw_bible_2yr_theme';
+    const TOTAL_DAYS = 731; // 2027 (365) + 2028 leap year (366)
+    const START_DATE = new Date(2027, 0, 1); // Jan 1, 2027
+
+    let state = loadState();
+    let visibleLimit = 60; // Smooth initial render; expands on demand or filter
+    let currentFiltered = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            bible: parsed.bible || {},
+            egw: parsed.egw || {},
+            notes: parsed.notes || {}
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return { bible: {}, egw: {}, notes: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    /*************************************************************************
+     * 2. PROGRAMMATIC 731-DAY CHRONOLOGICAL SCHEDULE GENERATOR
+     * Covers ALL 1,189 Bible chapters chronologically + ALL 6 EGW books:
+     *   - Patriarchs and Prophets (PP): pp. 33–787 (755 pp.)
+     *   - Prophets and Kings (PK): pp. 25–757 (733 pp.)
+     *   - The Desire of Ages (DA): pp. 19–853 (835 pp.)
+     *   - Christ's Object Lessons (COL): pp. 17–452 (436 pp.)
+     *   - The Acts of the Apostles (AA): pp. 9–610 (602 pp.)
+     *   - The Great Controversy (GC): pp. 17–678 (678 pp.)
+     *************************************************************************/
+    const CHRONOLOGICAL_BIBLE_BOOKS = [
+      ['Genesis', 50], ['Job', 42], ['Exodus', 40], ['Leviticus', 27],
+      ['Numbers', 36], ['Deuteronomy', 34], ['Joshua', 24], ['Judges', 21],
+      ['Ruth', 4], ['1 Samuel', 31], ['2 Samuel', 24], ['1 Chronicles', 29],
+      ['Psalms', 150], ['1 Kings', 22], ['Proverbs', 31], ['Ecclesiastes', 12],
+      ['Song of Solomon', 8], ['2 Kings', 25], ['2 Chronicles', 36], ['Joel', 3],
+      ['Amos', 9], ['Hosea', 14], ['Jonah', 4], ['Micah', 7], ['Isaiah', 66],
+      ['Nahum', 3], ['Zephaniah', 3], ['Habakkuk', 3], ['Obadiah', 1],
+      ['Jeremiah', 52], ['Lamentations', 5], ['Ezekiel', 48], ['Daniel', 12],
+      ['Ezra', 10], ['Esther', 10], ['Haggai', 2], ['Zechariah', 14],
+      ['Nehemiah', 13], ['Malachi', 4], ['Matthew', 28], ['Mark', 16],
+      ['Luke', 24], ['John', 21], ['Acts', 28], ['James', 5], ['Galatians', 6],
+      ['1 Thessalonians', 5], ['2 Thessalonians', 3], ['1 Corinthians', 16],
+      ['2 Corinthians', 13], ['Romans', 16], ['Ephesians', 6], ['Philippians', 4],
+      ['Colossians', 4], ['Philemon', 1], ['Hebrews', 13], ['1 Timothy', 6],
+      ['Titus', 3], ['1 Peter', 5], ['2 Timothy', 4], ['2 Peter', 3], ['Jude', 1],
+      ['1 John', 5], ['2 John', 1], ['3 John', 1], ['Revelation', 22]
+    ];
+
+    // Flatten all 1,189 chapters in chronological order
+    function buildBibleChapterList() {
+      const list = [];
+      for (const [book, count] of CHRONOLOGICAL_BIBLE_BOOKS) {
+        for (let ch = 1; ch <= count; ch++) {
+          list.push({ book, ch });
+        }
+      }
+      return list;
+    }
+
+    function formatChapterRange(chapters) {
+      if (!chapters || chapters.length === 0) return 'Psalms Reflection';
+      const groups = [];
+      let current = { book: chapters[0].book, start: chapters[0].ch, end: chapters[0].ch };
+      for (let i = 1; i < chapters.length; i++) {
+        const item = chapters[i];
+        if (item.book === current.book && item.ch === current.end + 1) {
+          current.end = item.ch;
+        } else {
+          groups.push(current);
+          current = { book: item.book, start: item.ch, end: item.ch };
+        }
+      }
+      groups.push(current);
+      return groups
+        .map(g => (g.start === g.end ? `${g.book} ${g.start}` : `${g.book} ${g.start}–${g.end}`))
+        .join('; ');
+    }
+
+    // EGW block allocation totaling 731 days exactly
+    const EGW_BLOCKS = [
+      { code: 'PP', era: 'PP', name: 'Patriarchs and Prophets', startPage: 33, totalPages: 755, days: 185 },
+      { code: 'PK', era: 'PK', name: 'Prophets and Kings', startPage: 25, totalPages: 733, days: 130 },
+      { code: 'DA', era: 'DA_COL', name: 'The Desire of Ages', startPage: 19, totalPages: 835, days: 145 },
+      { code: 'COL', era: 'DA_COL', name: "Christ's Object Lessons", startPage: 17, totalPages: 436, days: 76 },
+      { code: 'AA', era: 'AA', name: 'The Acts of the Apostles', startPage: 9, totalPages: 602, days: 95 },
+      { code: 'GC', era: 'GC', name: 'The Great Controversy', startPage: 17, totalPages: 678, days: 100 }
+    ]; // 185 + 130 + 145 + 76 + 95 + 100 = 731 days!
+
+    function generatePlan() {
+      const allChapters = buildBibleChapterList(); // 1,189 chapters
+      const totalCh = allChapters.length;
+      const plan = [];
+
+      // Distribute EGW pages evenly across each book's assigned days
+      const egwDays = [];
+      for (const blk of EGW_BLOCKS) {
+        let curPage = blk.startPage;
+        const endPage = blk.startPage + blk.totalPages - 1;
+        for (let i = 0; i < blk.days; i++) {
+          const remainingDays = blk.days - i;
+          const remainingPages = endPage - curPage + 1;
+          const pagesToday = Math.round(remainingPages / remainingDays);
+          const pStart = curPage;
+          const pEnd = Math.min(endPage, curPage + pagesToday - 1);
+          curPage = pEnd + 1;
+          egwDays.push({
+            code: blk.code,
+            era: blk.era,
+            book: blk.name,
+            pStart,
+            pEnd,
+            pageCount: pEnd - pStart + 1
+          });
+        }
+      }
+
+      // Distribute 1,189 Bible chapters evenly across 731 days (~1.63 ch/day)
+      let chIndex = 0;
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const fullMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const dt = new Date(START_DATE);
+        dt.setDate(START_DATE.getDate() + (d - 1));
+
+        const targetChEnd = Math.round((d / TOTAL_DAYS) * totalCh);
+        const dayChapters = allChapters.slice(chIndex, targetChEnd);
+        chIndex = targetChEnd;
+
+        const egw = egwDays[d - 1];
+        const isoDate = dt.toISOString().split('T')[0];
+        const monthKey = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        const formattedDate = `${dayNames[dt.getDay()]}, ${monthNames[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+        const monthLabel = `${fullMonthNames[dt.getMonth()]} ${dt.getFullYear()}`;
+
+        plan.push({
+          day: d,
+          isoDate,
+          monthKey,
+          monthLabel,
+          formattedDate,
+          bible: formatChapterRange(dayChapters),
+          egwCode: egw.code,
+          egwEra: egw.era,
+          egwBook: egw.book,
+          egwRange: `${egw.code} pp. ${egw.pStart}–${egw.pEnd}`,
+          egwPages: egw.pageCount
+        });
+      }
+      return plan;
+    }
+
+    const PLAN = generatePlan();
+
+    /*************************************************************************
+     * 3. DOM ELEMENTS & INITIALIZATION
+     *************************************************************************/
+    const cardsContainer = document.getElementById('cards-container');
+    const searchInput = document.getElementById('search-input');
+    const eraFilter = document.getElementById('era-filter');
+    const monthFilter = document.getElementById('month-filter');
+    const statusFilter = document.getElementById('status-filter');
+    const resultsCount = document.getElementById('results-count');
+    const loadMoreBtn = document.getElementById('load-more-btn');
+
+    // Populate Month Dropdown
+    const seenMonths = new Map();
+    PLAN.forEach(item => {
+      if (!seenMonths.has(item.monthKey)) {
+        seenMonths.set(item.monthKey, item.monthLabel);
+        const opt = document.createElement('option');
+        opt.value = item.monthKey;
+        opt.textContent = item.monthLabel;
+        monthFilter.appendChild(opt);
+      }
+    });
+
+    // Initialize Theme
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    initTheme();
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    });
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    /*************************************************************************
+     * 4. DASHBOARD STATS & STREAK
+     *************************************************************************/
+    function isDayComplete(dayNum) {
+      return !!state.bible[dayNum] && !!state.egw[dayNum];
+    }
+
+    function computeStreak() {
+      let streak = 0;
+      // Find the highest completed day as anchor or count backwards from today
+      let maxCompleteDay = 0;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        if (isDayComplete(d)) maxCompleteDay = d;
+      }
+      if (maxCompleteDay === 0) return 0;
+      for (let d = maxCompleteDay; d >= 1; d--) {
+        if (isDayComplete(d)) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function updateDashboard() {
+      let bibleDone = 0;
+      let egwDone = 0;
+      let bothDone = 0;
+
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const b = !!state.bible[d];
+        const e = !!state.egw[d];
+        if (b) bibleDone++;
+        if (e) egwDone++;
+        if (b && e) bothDone++;
+      }
+
+      const overallPct = Math.round((bothDone / TOTAL_DAYS) * 1000) / 10;
+      const biblePct = (bibleDone / TOTAL_DAYS) * 100;
+      const egwPct = (egwDone / TOTAL_DAYS) * 100;
+
+      document.getElementById('overall-pct').textContent = `${overallPct}%`;
+      document.getElementById('completed-days').textContent = bothDone;
+      document.getElementById('overall-count-label').textContent = `${bothDone} / ${TOTAL_DAYS} days`;
+      document.getElementById('overall-bar').style.width = `${overallPct}%`;
+
+      document.getElementById('bible-count-label').textContent = `${bibleDone} / ${TOTAL_DAYS}`;
+      document.getElementById('bible-bar').style.width = `${biblePct}%`;
+
+      document.getElementById('egw-count-label').textContent = `${egwDone} / ${TOTAL_DAYS}`;
+      document.getElementById('egw-bar').style.width = `${egwPct}%`;
+
+      document.getElementById('streak-count').textContent = computeStreak();
+    }
+
+    /*************************************************************************
+     * 5. FILTERING & RENDERING
+     *************************************************************************/
+    function getFilteredPlan() {
+      const q = searchInput.value.trim().toLowerCase();
+      const era = eraFilter.value;
+      const month = monthFilter.value;
+      const status = statusFilter.value;
+
+      return PLAN.filter(item => {
+        if (era !== 'all' && item.egwEra !== era) return false;
+        if (month !== 'all' && item.monthKey !== month) return false;
+
+        const done = isDayComplete(item.day);
+        if (status === 'completed' && !done) return false;
+        if (status === 'remaining' && done) return false;
+
+        if (q) {
+          const hay = `${item.day} day ${item.day} ${item.formattedDate} ${item.bible} ${item.egwBook} ${item.egwRange} ${item.monthLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function createCardHTML(item) {
+      const bChecked = !!state.bible[item.day];
+      const eChecked = !!state.egw[item.day];
+      const bothDone = bChecked && eChecked;
+      const noteText = state.notes[item.day] || '';
+      const hasNote = noteText.trim().length > 0;
+
+      return `
+        <article id="day-card-${item.day}" data-day="${item.day}" class="bg-white dark:bg-[#1C221F] rounded-2xl border ${bothDone ? 'border-emerald-300/70 dark:border-emerald-800/70 bg-emerald-50/30 dark:bg-emerald-950/15' : 'border-stone-200/80 dark:border-stone-800'} shadow-sm transition-all p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-stone-100 dark:border-stone-800/80">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${bothDone ? 'bg-sage text-white' : 'bg-sage-soft dark:bg-stone-800 text-sage dark:text-emerald-300'}">
+                Day ${item.day}
+              </span>
+              <span class="text-sm font-medium text-stone-700 dark:text-stone-200">
+                ${item.formattedDate}
+              </span>
+              ${bothDone ? `<span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">✓ Completed</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-soft dark:bg-amber-900/25 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/40">
+                ${item.egwPages} pp.
+              </span>
+              <button type="button" data-toggle-note="${item.day}" class="text-xs font-medium px-2.5 py-1 rounded-lg border ${hasNote ? 'border-amber-gold/60 text-amber-800 dark:text-amber-300 bg-amber-soft/50 dark:bg-amber-900/20' : 'border-stone-200 dark:border-stone-700 text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'} transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                ${hasNote ? 'Note' : 'Notes'}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Bible Row -->
+            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer transition select-none">
+              <input type="checkbox" class="custom-checkbox mt-0.5" data-type="bible" data-day="${item.day}" ${bChecked ? 'checked' : ''} />
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-sage dark:text-emerald-400">Bible Reading</p>
+                <p class="text-sm font-serif font-semibold text-stone-800 dark:text-stone-100 ${bChecked ? 'line-through opacity-60' : ''}">
+                  ${item.bible}
+                </p>
+              </div>
+            </label>
+
+            <!-- EGW Row -->
+            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer transition select-none">
+              <input type="checkbox" class="custom-checkbox egw-check mt-0.5" data-type="egw" data-day="${item.day}" ${eChecked ? 'checked' : ''} />
+              <div class="min-w-0">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-amber-gold">${item.egwBook}</p>
+                <p class="text-sm font-serif font-semibold text-stone-800 dark:text-stone-100 ${eChecked ? 'line-through opacity-60' : ''}">
+                  ${item.egwRange}
+                </p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Collapsible Notes Panel -->
+          <div id="note-panel-${item.day}" class="hidden mt-3 pt-3 border-t border-stone-100 dark:border-stone-800">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Personal Reflection / Study Notes</span>
+              <span id="note-saved-${item.day}" class="text-[11px] text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">Saved ✓</span>
+            </div>
+            <textarea data-note-day="${item.day}" rows="3" placeholder="Write a key verse, thought, or prayer from today's reading..." class="w-full rounded-xl p-3 text-sm bg-stone-50 dark:bg-stone-900/70 border border-stone-200 dark:border-stone-700 focus:outline-none focus:ring-2 focus:ring-sage/40 resize-y">${escapeHtml(noteText)}</textarea>
+          </div>
+        </article>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderList(resetLimit = false) {
+      if (resetLimit) visibleLimit = 60;
+      currentFiltered = getFilteredPlan();
+      resultsCount.textContent = `Showing ${Math.min(visibleLimit, currentFiltered.length)} of ${currentFiltered.length} days`;
+
+      if (currentFiltered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="text-center py-14 bg-white dark:bg-[#1C221F] rounded-2xl border border-stone-200 dark:border-stone-800">
+            <p class="font-serif text-lg text-stone-600 dark:text-stone-300">No reading days match your filter.</p>
+            <p class="text-sm text-stone-400 mt-1">Try clearing the search box or switching filters.</p>
+          </div>`;
+        loadMoreBtn.classList.add('hidden');
+        return;
+      }
+
+      const slice = currentFiltered.slice(0, visibleLimit);
+      cardsContainer.innerHTML = slice.map(createCardHTML).join('');
+
+      if (currentFiltered.length > visibleLimit) {
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = `Show more days (${currentFiltered.length - visibleLimit} remaining)`;
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+    }
+
+    // Event delegation for checkboxes, notes toggle, and auto-saving notes
+    cardsContainer.addEventListener('change', (e) => {
+      const target = e.target;
+      if (target.matches('input[type="checkbox"][data-day]')) {
+        const day = Number(target.dataset.day);
+        const type = target.dataset.type;
+        if (target.checked) {
+          state[type][day] = true;
+        } else {
+          delete state[type][day];
+        }
+        saveState();
+        updateDashboard();
+
+        // Update just this card smoothly
+        const item = PLAN[day - 1];
+        const cardEl = document.getElementById(`day-card-${day}`);
+        if (cardEl) {
+          const noteWasOpen = !document.getElementById(`note-panel-${day}`).classList.contains('hidden');
+          const temp = document.createElement('div');
+          temp.innerHTML = createCardHTML(item);
+          const newCard = temp.firstElementChild;
+          if (noteWasOpen) {
+            newCard.querySelector(`#note-panel-${day}`).classList.remove('hidden');
+          }
+          cardEl.replaceWith(newCard);
+        }
+      }
+    });
+
+    cardsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-note]');
+      if (!btn) return;
+      const day = btn.dataset.toggleNote;
+      const panel = document.getElementById(`note-panel-${day}`);
+      if (panel) {
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) {
+          panel.querySelector('textarea').focus();
+        }
+      }
+    });
+
+    let noteTimers = {};
+    cardsContainer.addEventListener('input', (e) => {
+      const ta = e.target.closest('textarea[data-note-day]');
+      if (!ta) return;
+      const day = Number(ta.dataset.noteDay);
+      const savedBadge = document.getElementById(`note-saved-${day}`);
+
+      clearTimeout(noteTimers[day]);
+      noteTimers[day] = setTimeout(() => {
+        if (ta.value.trim()) {
+          state.notes[day] = ta.value;
+        } else {
+          delete state.notes[day];
+        }
+        saveState();
+        if (savedBadge) {
+          savedBadge.style.opacity = '1';
+          setTimeout(() => { savedBadge.style.opacity = '0'; }, 1500);
+        }
+      }, 300);
+    });
+
+    // Filters
+    [searchInput, eraFilter, monthFilter, statusFilter].forEach(el => {
+      el.addEventListener('input', () => renderList(true));
+      el.addEventListener('change', () => renderList(true));
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      eraFilter.value = 'all';
+      monthFilter.value = 'all';
+      statusFilter.value = 'all';
+      renderList(true);
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleLimit += 60;
+      renderList(false);
+    });
+
+    /*************************************************************************
+     * 6. JUMP TO TODAY & NEXT UNREAD
+     *************************************************************************/
+    function jumpToDay(dayNum) {
+      // Clear filters so target day is guaranteed visible
+      searchInput.value = '';
+      eraFilter.value = 'all';
+      monthFilter.value = 'all';
+      statusFilter.value = 'all';
+      if (visibleLimit < dayNum) {
+        visibleLimit = Math.min(TOTAL_DAYS, dayNum + 15);
+      }
+      renderList(false);
+
+      const el = document.getElementById(`day-card-${dayNum}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('highlight-card');
+        void el.offsetWidth; // trigger reflow
+        el.classList.add('highlight-card');
+      }
+    }
+
+    document.getElementById('jump-today-btn').addEventListener('click', () => {
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.floor((todayMid - START_DATE) / (1000 * 60 * 60 * 24)) + 1;
+      const targetDay = diffDays < 1 ? 1 : diffDays > TOTAL_DAYS ? TOTAL_DAYS : diffDays;
+      jumpToDay(targetDay);
+      showToast(diffDays < 1 ? 'Plan starts Jan 1, 2027 — jumped to Day 1' : `Jumped to Day ${targetDay}`);
+    });
+
+    document.getElementById('next-unread-btn').addEventListener('click', () => {
+      let nextDay = 1;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        if (!isDayComplete(d)) {
+          nextDay = d;
+          break;
+        }
+      }
+      jumpToDay(nextDay);
+      showToast(`Jumped to next unread: Day ${nextDay}`);
+    });
+
+    /*************************************************************************
+     * 7. BACKUP / EXPORT / IMPORT / RESET
+     *************************************************************************/
+    const backupModal = document.getElementById('backup-modal');
+    const confirmResetModal = document.getElementById('confirm-reset-modal');
+
+    document.getElementById('backup-btn').addEventListener('click', () => backupModal.classList.remove('hidden'));
+    document.getElementById('close-modal-btn').addEventListener('click', () => backupModal.classList.add('hidden'));
+    backupModal.addEventListener('click', (e) => {
+      if (e.target === backupModal) backupModal.classList.add('hidden');
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const dataStr = JSON.stringify({ exportedAt: new Date().toISOString(), plan: '2yr-2027-2028', state }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reading-plan-backup-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          const imported = parsed.state || parsed;
+          if (imported && typeof imported === 'object') {
+            state = {
+              bible: imported.bible || {},
+              egw: imported.egw || {},
+              notes: imported.notes || {}
+            };
+            saveState();
+            updateDashboard();
+            renderList(false);
+            backupModal.classList.add('hidden');
+            showToast('Progress restored successfully!');
+          }
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('clear-progress-btn').addEventListener('click', () => {
+      confirmResetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      confirmResetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state = { bible: {}, egw: {}, notes: {} };
+      saveState();
+      updateDashboard();
+      renderList(true);
+      confirmResetModal.classList.add('hidden');
+      backupModal.classList.add('hidden');
+      showToast('All progress reset');
+    });
+
+    // Initial render
+    updateDashboard();
+    renderList(true);
+  </script>
+</body>
+</html>
