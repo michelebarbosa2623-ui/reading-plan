@@ -352,66 +352,189 @@
         console.warn('Could not save state:', e);
       }
     }
-       /*******************************************************************
-     * 2. ARC-ANCHORED 731-DAY CHRONOLOGICAL GENERATOR
-     *    - Weaves Psalms into historical eras (allows 2+ books/day)
-     *    - Matches Bible arcs to PP, PK, DA, COL, AA, GC page windows
+        /*******************************************************************
+     * 2. STORY-BEAT SYNCHRONIZED 731-DAY GENERATOR
+     *    - Variable daily Bible chapters & EGW pages (0, 1, 3, 7+ allowed)
+     *    - Event-anchored EGW ranges (no fixed 5-page metronome)
      *******************************************************************/
     const EGW_BOOKS = {
-      PP:  { code: 'PP',  book: 'Patriarchs and Prophets',  min: 33, max: 755 },
-      PK:  { code: 'PK',  book: 'Prophets and Kings',       min: 15, max: 733 },
-      DA:  { code: 'DA',  book: 'The Desire of Ages',       min: 19, max: 835 },
-      COL: { code: 'COL', book: "Christ's Object Lessons",  min: 17, max: 421 },
-      AA:  { code: 'AA',  book: 'The Acts of the Apostles', min: 9,  max: 602 },
-      GC:  { code: 'GC',  book: 'The Great Controversy',    min: 17, max: 678 }
+      PP:  { code: 'PP',  book: 'Patriarchs and Prophets' },
+      PK:  { code: 'PK',  book: 'Prophets and Kings' },
+      DA:  { code: 'DA',  book: 'The Desire of Ages' },
+      COL: { code: 'COL', book: "Christ's Object Lessons" },
+      AA:  { code: 'AA',  book: 'The Acts of the Apostles' },
+      GC:  { code: 'GC',  book: 'The Great Controversy' }
     };
 
-    // Chronological arcs with woven Psalms/wisdom & EGW page windows
-    const CHRONO_ARCS = [
-      { label: 'Creation & Patriarchs',  egw: 'PP',  pStart: 33,  pEnd: 247,  segments: [['Genesis', 1, 50], ['Job', 1, 42]] },
-      { label: 'Exodus & Wilderness',      egw: 'PP',  pStart: 248, pEnd: 480,  segments: [['Exodus', 1, 40], ['Leviticus', 1, 27], ['Numbers', 1, 36], ['Deuteronomy', 1, 34], ['Psalms', 90, 91]] },
-      { label: 'Conquest & Judges',        egw: 'PP',  pStart: 481, pEnd: 567,  segments: [['Joshua', 1, 24], ['Judges', 1, 21], ['Ruth', 1, 4]] },
-      { label: 'Samuel & Early Psalms',    egw: 'PP',  pStart: 568, pEnd: 755,  segments: [['1 Samuel', 1, 31], ['2 Samuel', 1, 24], ['1 Chronicles', 1, 29], ['Psalms', 1, 41]] },
-      { label: 'Solomon & Wisdom',         egw: 'PK',  pStart: 25,  pEnd: 95,   segments: [['1 Kings', 1, 11], ['2 Chronicles', 1, 9], ['Proverbs', 1, 31], ['Ecclesiastes', 1, 12], ['Song of Solomon', 1, 8], ['Psalms', 42, 72]] },
-      { label: 'Kingdom Divided & Elijah',   egw: 'PK',  pStart: 96,  pEnd: 175,  segments: [['1 Kings', 12, 22], ['2 Chronicles', 10, 20], ['Obadiah', 1, 1], ['Joel', 1, 3], ['Psalms', 73, 89]] },
-      { label: 'Elisha & Northern Fall',   egw: 'PK',  pStart: 176, pEnd: 298,  segments: [['2 Kings', 1, 17], ['Jonah', 1, 4], ['Amos', 1, 9], ['Hosea', 1, 14], ['Psalms', 92, 108]] },
-      { label: 'Hezekiah, Isaiah & Micah', egw: 'PK',  pStart: 299, pEnd: 398,  segments: [['2 Kings', 18, 21], ['2 Chronicles', 29, 33], ['Micah', 1, 7], ['Isaiah', 1, 66], ['Psalms', 109, 126]] },
-      { label: 'Judah Fall & Exile',       egw: 'PK',  pStart: 399, pEnd: 552,  segments: [['2 Kings', 22, 25], ['2 Chronicles', 34, 36], ['Zephaniah', 1, 3], ['Nahum', 1, 3], ['Habakkuk', 1, 3], ['Jeremiah', 1, 52], ['Lamentations', 1, 5], ['Ezekiel', 1, 48], ['Daniel', 1, 12], ['Psalms', 127, 139]] },
-      { label: 'Return & Restoration',     egw: 'PK',  pStart: 553, pEnd: 733,  segments: [['Ezra', 1, 10], ['Esther', 1, 10], ['Haggai', 1, 2], ['Zechariah', 1, 14], ['Nehemiah', 1, 13], ['Malachi', 1, 4], ['Psalms', 140, 150]] },
-      { label: 'Life of Christ',           egw: 'DA',  pStart: 19,  pEnd: 835,  segments: [['Matthew', 1, 28], ['Mark', 1, 16], ['Luke', 1, 24], ['John', 1, 21]] },
-      { label: 'Parables & Kingdom',       egw: 'COL', pStart: 17,  pEnd: 421,  segments: [['Mark', 4, 4], ['Luke', 10, 18], ['Matthew', 13, 25]] },
-      { label: 'Early Church & Epistles',  egw: 'AA',  pStart: 9,   pEnd: 602,  segments: [['Acts', 1, 28], ['James', 1, 5], ['Galatians', 1, 6], ['1 Thessalonians', 1, 5], ['2 Thessalonians', 1, 3], ['1 Corinthians', 1, 16], ['2 Corinthians', 1, 13], ['Romans', 1, 16], ['Ephesians', 1, 6], ['Philippians', 1, 4], ['Colossians', 1, 4], ['Philemon', 1, 1], ['Hebrews', 1, 13], ['1 Timothy', 1, 6], ['2 Timothy', 1, 4], ['Titus', 1, 3], ['1 Peter', 1, 5], ['2 Peter', 1, 3], ['Jude', 1, 1], ['1 John', 1, 5], ['2 John', 1, 1], ['3 John', 1, 1]] },
-      { label: 'Prophecy & Consummation',  egw: 'GC',  pStart: 17,  pEnd: 678,  segments: [['Revelation', 1, 22]] }
+    // Ordered chronological beats: [bibleStrOrNull, egwCodeOrNull, pStart, pEnd, weight]
+    // Note: EGW page ranges are event-anchored approximations (not verified per-paragraph Estate exports).
+    const STORY_BEATS = [
+      // PP opener (EGW-only)
+      [null, 'PP', 33, 45, 2],
+      // Creation, Fall, Cain/Abel, Flood, Babel
+      ['Genesis 1-3', 'PP', 44, 69, 4],
+      ['Genesis 4-5; Job 1-2', 'PP', 71, 89, 3],
+      ['Genesis 6-9', 'PP', 90, 110, 4],
+      ['Genesis 10-11', 'PP', 117, 124, 2],
+      // Patriarchs
+      ['Genesis 12-17', 'PP', 125, 138, 3],
+      ['Genesis 18-19', 'PP', 155, 166, 2],
+      ['Genesis 20-24', 'PP', 167, 177, 3],
+      ['Genesis 25-28', 'PP', 178, 188, 3],
+      ['Genesis 29-33', 'PP', 189, 208, 4],
+      ['Genesis 34-36; Psalms 90-91', null, null, null, 2],
+      ['Genesis 37-41', 'PP', 209, 223, 3],
+      ['Genesis 42-50', 'PP', 224, 240, 4],
+      ['Job 3-42', 'PP', 241, 247, 4],
+      // Exodus, Law, Wilderness
+      ['Exodus 1-6', 'PP', 248, 259, 3],
+      ['Exodus 7-12', 'PP', 262, 280, 4],
+      ['Exodus 13-18', 'PP', 281, 302, 4],
+      ['Exodus 19-24', 'PP', 303, 314, 3],
+      ['Exodus 25-31', 'PP', 343, 352, 3],
+      ['Exodus 32-34', 'PP', 315, 342, 4],
+      ['Exodus 35-40; Leviticus 1-7', 'PP', 353, 365, 3],
+      ['Leviticus 8-27', null, null, null, 4],
+      ['Numbers 1-12', 'PP', 374, 386, 3],
+      ['Numbers 13-14', 'PP', 387, 395, 2],
+      ['Numbers 15-21', 'PP', 396, 430, 5],
+      ['Numbers 22-25', 'PP', 438, 455, 3],
+      ['Numbers 26-36', null, null, null, 2],
+      ['Deuteronomy 1-30', 'PP', 460, 472, 4],
+      ['Deuteronomy 31-34', 'PP', 473, 480, 2],
+      // Joshua, Judges, Ruth
+      ['Joshua 1-6', 'PP', 481, 495, 3],
+      ['Joshua 7-12', 'PP', 496, 507, 3],
+      ['Joshua 13-24', 'PP', 508, 516, 3],
+      ['Judges 1-5', 'PP', 517, 547, 3],
+      ['Judges 6-8', 'PP', 548, 558, 3],
+      ['Judges 9-12', 'PP', 559, 560, 2],
+      ['Judges 13-16', 'PP', 561, 567, 2],
+      ['Judges 17-21; Ruth 1-4', null, null, null, 2],
+      // Samuel, Saul, David (including 1 Chronicles 14-17 -> PP ~705-720)
+      ['1 Samuel 1-7', 'PP', 568, 591, 4],
+      ['1 Samuel 8-12', 'PP', 603, 618, 3],
+      ['1 Samuel 13-15', 'PP', 619, 637, 3],
+      ['1 Samuel 16-20', 'PP', 638, 659, 4],
+      ['1 Samuel 21-31', 'PP', 660, 686, 5],
+      ['2 Samuel 1-5; 1 Chronicles 1-12', 'PP', 687, 704, 4],
+      ['2 Samuel 6-7; 1 Chronicles 13-17; Psalms 1-24', 'PP', 705, 720, 4],
+      ['2 Samuel 8-12; Psalms 25-41', 'PP', 715, 726, 4],
+      ['2 Samuel 13-24; 1 Chronicles 18-29', 'PP', 727, 755, 5],
+      // Solomon & Wisdom (PK early chapters)
+      ['1 Kings 1-4; 2 Chronicles 1', 'PK', 25, 36, 3],
+      ['1 Kings 5-8; 2 Chronicles 2-7', 'PK', 35, 50, 4],
+      ['1 Kings 9-11; 2 Chronicles 8-9', 'PK', 51, 86, 4],
+      ['Proverbs 1-31; Ecclesiastes 1-12; Song of Solomon 1-8', 'PK', 50, 86, 6],
+      ['Psalms 42-72', null, null, null, 5],
+      // Divided Kingdom, Elijah, Elisha, Prophets
+      ['1 Kings 12-16; 2 Chronicles 10-16', 'PK', 87, 117, 4],
+      ['1 Kings 17-19', 'PK', 119, 175, 6],
+      ['1 Kings 20-22; 2 Chronicles 17-20; Psalms 73-89', 'PK', 176, 205, 5],
+      ['2 Kings 1-8', 'PK', 215, 252, 5],
+      ['2 Kings 9-17; Jonah 1-4; Amos 1-9; Hosea 1-14', 'PK', 253, 305, 7],
+      ['Psalms 92-126', null, null, null, 5],
+      ['2 Kings 18-21; 2 Chronicles 29-33; Isaiah 1-66; Micah 1-7', 'PK', 306, 398, 12],
+      ['2 Kings 22-25; 2 Chronicles 34-36; Jeremiah 1-52; Lamentations 1-5', 'PK', 399, 480, 10],
+      ['Ezekiel 1-48; Obadiah 1; Nahum 1-3; Habakkuk 1-3; Zephaniah 1-3', 'PK', 447, 480, 8],
+      ['Daniel 1-12; Psalms 127-139', 'PK', 481, 552, 7],
+      ['Ezra 1-10; Esther 1-10; Haggai 1-2; Zechariah 1-14', 'PK', 553, 628, 7],
+      ['Nehemiah 1-13; Malachi 1-4; Psalms 140-150', 'PK', 629, 733, 6],
+      // Gospels (DA & COL)
+      ['Matthew 1-4; Luke 1-3; John 1', 'DA', 43, 152, 6],
+      ['John 2-6; Matthew 5-7; Luke 4-7', 'DA', 135, 314, 8],
+      ['Matthew 8-13; Mark 4; Luke 8-11', 'COL', 17, 195, 7],
+      ['Matthew 14-20; Luke 12-18; John 7-11', 'DA', 376, 535, 8],
+      ['Matthew 21-25; Mark 11-13; Luke 19-21', 'COL', 196, 421, 7],
+      ['John 12-17; Matthew 26; Luke 22', 'DA', 558, 685, 7],
+      ['Matthew 27-28; Mark 15-16; Luke 23-24; John 18-21', 'DA', 686, 835, 8],
+      // Acts & Epistles (AA)
+      ['Acts 1-7', 'AA', 25, 107, 5],
+      ['Acts 8-12', 'AA', 105, 156, 4],
+      ['Acts 13-18; Galatians 1-6; 1-2 Thessalonians', 'AA', 157, 262, 7],
+      ['Acts 19-21; 1-2 Corinthians; Romans 1-16', 'AA', 263, 396, 8],
+      ['Acts 22-28; Ephesians; Philippians; Colossians; Philemon', 'AA', 397, 468, 6],
+      ['Hebrews 1-13; 1-2 Timothy; Titus', 'AA', 469, 518, 5],
+      ['James 1-5; 1-2 Peter; 1-3 John; Jude', 'AA', 519, 602, 5],
+      // Revelation (GC)
+      ['Revelation 1-11', 'GC', 17, 350, 7],
+      ['Revelation 12-22', 'GC', 351, 678, 8]
     ];
 
-    function expandArcChapters(arc) {
-      const out = [];
-      for (const [book, startCh, endCh] of arc.segments) {
-        for (let ch = startCh; ch <= endCh; ch++) {
-          out.push({ book, ch, arc });
+    function allocateDaysToBeats(beats, totalDays) {
+      const weights = beats.map(b => b[4]);
+      const sumW = weights.reduce((a, b) => a + b, 0);
+      const raw = weights.map(w => (w / sumW) * totalDays);
+      const counts = raw.map(r => Math.max(1, Math.floor(r)));
+      let diff = totalDays - counts.reduce((a, b) => a + b, 0);
+
+      // Distribute remainder to largest fractional parts (or trim from largest beats if > totalDays)
+      const order = raw.map((r, i) => ({ i, frac: r - Math.floor(r), c: counts[i] }));
+      if (diff > 0) {
+        order.sort((a, b) => b.frac - a.frac);
+        for (let k = 0; k < diff; k++) counts[order[k % order.length].i]++;
+      } else if (diff < 0) {
+        order.sort((a, b) => b.c - a.c);
+        for (let k = 0; k < -diff; k++) {
+          const idx = order.find(x => counts[x.i] > 1)?.i;
+          if (idx !== undefined) counts[idx]--;
         }
+      }
+      return counts;
+    }
+
+    function splitRangeAcrossDays(start, end, days) {
+      if (start == null || end == null) return Array.from({ length: days }, () => null);
+      const total = Math.max(1, end - start + 1);
+      const out = [];
+      for (let i = 0; i < days; i++) {
+        const a = start + Math.floor((i * total) / days);
+        const b = i === days - 1 ? end : Math.max(a, start + Math.floor(((i + 1) * total) / days) - 1);
+        out.push(a <= end ? [Math.min(a, end), Math.min(b, end)] : null);
       }
       return out;
     }
 
-    function formatChapterRange(chapters) {
-      if (!chapters.length) return 'EGW Only (Catch-Up)';
-      const grouped = [];
-      for (const { book, ch } of chapters) {
-        const last = grouped[grouped.length - 1];
-        if (last && last.book === book && last.end + 1 === ch) {
-          last.end = ch;
-        } else {
-          grouped.push({ book, start: ch, end: ch });
-        }
+    function splitBibleAcrossDays(bibleStr, days) {
+      if (!bibleStr) return Array.from({ length: days }, () => 'EGW Only (Catch-Up)');
+      const parts = bibleStr.split(';').map(s => s.trim()).filter(Boolean);
+      const items = [];
+      for (const part of parts) {
+        const m = part.match(/^(.+?)\s+(\d+)(?:-(\d+))?$/);
+        if (!m) { items.push(part); continue; }
+        const book = m[1];
+        const s = Number(m[2]);
+        const e = m[3] ? Number(m[3]) : s;
+        for (let ch = s; ch <= e; ch++) items.push(`${book} ${ch}`);
       }
-      return grouped.map(g => g.start === g.end ? `${g.book} ${g.start}` : `${g.book} ${g.start}-${g.end}`).join('; ');
+      if (items.length <= days) {
+        return Array.from({ length: days }, (_, i) => items[i] || 'EGW Only (Catch-Up)');
+      }
+      return Array.from({ length: days }, (_, i) => {
+        const startIdx = Math.floor((i * items.length) / days);
+        const endIdx = i === days - 1 ? items.length : Math.floor(((i + 1) * items.length) / days);
+        const slice = items.slice(startIdx, endIdx);
+        if (!slice.length) return 'EGW Only (Catch-Up)';
+        // Compact consecutive chapters of the same book
+        const grouped = [];
+        for (const entry of slice) {
+          const m = entry.match(/^(.+?)\s+(\d+)$/);
+          if (!m) { grouped.push(entry); continue; }
+          const [, book, numStr] = m;
+          const num = Number(numStr);
+          const last = grouped[grouped.length - 1];
+          if (last && typeof last === 'object' && last.book === book && last.end + 1 === num) {
+            last.end = num;
+          } else {
+            grouped.push({ book, start: num, end: num });
+          }
+        }
+        return grouped.map(g => typeof g === 'string' ? g : (g.start === g.end ? `${g.book} ${g.start}` : `${g.book} ${g.start}-${g.end}`)).join('; ');
+      });
     }
 
     function generatePlan() {
-      const arcItems = CHRONO_ARCS.map(arc => ({ arc, chapters: expandArcChapters(arc) }));
-      const totalChapters = arcItems.reduce((sum, a) => sum + a.chapters.length, 0);
-
+      const dayCounts = allocateDaysToBeats(STORY_BEATS, TOTAL_DAYS);
       const plan = [];
       const fullMonthNames = [
         'January', 'February', 'March', 'April', 'May', 'June',
@@ -420,71 +543,53 @@
       const shortWeekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      const egwCatchUpDays = new Set([0, 1, 5, 7, 15, 30, 60, 120, 240, 365, 480, 600]);
-      const bibleSlots = TOTAL_DAYS - egwCatchUpDays.size;
+      let d = 1;
+      let lastEgw = { code: 'PP', book: EGW_BOOKS.PP.book, range: 'PP pp. 33-45', pages: 13 };
 
-      // Flatten chapters with their arc index & position within that arc
-      const flat = [];
-      arcItems.forEach((entry, arcIdx) => {
-        const len = Math.max(1, entry.chapters.length);
-        entry.chapters.forEach((item, i) => {
-          flat.push({ ...item, arcIdx, arcProgress: i / len });
-        });
-      });
+      STORY_BEATS.forEach(([bibleStr, egwCode, pStart, pEnd], beatIdx) => {
+        const daysInBeat = dayCounts[beatIdx];
+        const bibleDays = splitBibleAcrossDays(bibleStr, daysInBeat);
+        const egwDays = splitRangeAcrossDays(pStart, pEnd, daysInBeat);
 
-      let cursor = 0;
-      let bibleDayUsed = 0;
-      let lastArcIdx = 0;
-      let lastProgress = 0;
+        for (let i = 0; i < daysInBeat && d <= TOTAL_DAYS; i++, d++) {
+          const idx = d - 1;
+          const dt = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), START_DATE.getDate() + idx);
+          const isoDate = dt.toISOString().slice(0, 10);
+          const monthKey = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+          const monthLabel = `${fullMonthNames[dt.getMonth()]} ${dt.getFullYear()}`;
+          const formattedDate = `${shortWeekdays[dt.getDay()]}, ${shortMonths[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+          const era = dt.getFullYear() === 2027 ? 'Year 1 (2027)' : 'Year 2 (2028)';
 
-      for (let d = 1; d <= TOTAL_DAYS; d++) {
-        const idx = d - 1;
-        const dt = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), START_DATE.getDate() + idx);
-        const isoDate = dt.toISOString().slice(0, 10);
-        const monthKey = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-        const monthLabel = `${fullMonthNames[dt.getMonth()]} ${dt.getFullYear()}`;
-        const formattedDate = `${shortWeekdays[dt.getDay()]}, ${shortMonths[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+          const egwPair = egwDays[i];
+          let egwCodeOut = lastEgw.code;
+          let egwBookOut = lastEgw.book;
+          let egwRangeOut = `${lastEgw.code} (Bible-only day)`;
+          let egwPagesOut = 0;
 
-        const isCatchUp = egwCatchUpDays.has(idx);
-        let dayChapters = [];
+          if (egwCode && egwPair) {
+            const [a, b] = egwPair;
+            egwCodeOut = egwCode;
+            egwBookOut = EGW_BOOKS[egwCode].book;
+            egwRangeOut = `${egwCode} pp. ${a}-${b}`;
+            egwPagesOut = b - a + 1;
+            lastEgw = { code: egwCodeOut, book: egwBookOut, range: egwRangeOut, pages: egwPagesOut };
+          }
 
-        if (!isCatchUp && cursor < totalChapters) {
-          const remainingSlots = Math.max(1, bibleSlots - bibleDayUsed);
-          const remainingCh = totalChapters - cursor;
-          const take = Math.max(1, Math.ceil(remainingCh / remainingSlots));
-          dayChapters = flat.slice(cursor, cursor + take);
-          cursor += dayChapters.length;
-          bibleDayUsed += 1;
-
-          // Prefer a narrative book on multi-book days so EGW tracks the story
-          const primary = dayChapters.find(c => c.book !== 'Psalms' && c.book !== 'Proverbs') || dayChapters[0];
-          lastArcIdx = primary.arcIdx;
-          lastProgress = primary.arcProgress;
+          plan.push({
+            day: d,
+            isoDate,
+            monthKey,
+            monthLabel,
+            formattedDate,
+            bible: bibleDays[i],
+            egwCode: egwCodeOut,
+            egwEra: era,
+            egwBook: egwBookOut,
+            egwRange: egwRangeOut,
+            egwPages: egwPagesOut
+          });
         }
-
-        const arc = CHRONO_ARCS[lastArcIdx] || CHRONO_ARCS[0];
-        const meta = EGW_BOOKS[arc.egw];
-        const span = Math.max(1, arc.pEnd - arc.pStart);
-        const windowSize = isCatchUp ? 6 : 5;
-        let pStart = arc.pStart + Math.floor(lastProgress * Math.max(0, span - windowSize));
-        if (isCatchUp && d <= 2) pStart = 33;
-        const pEnd = Math.min(meta.max, pStart + windowSize - 1);
-        const era = dt.getFullYear() === 2027 ? 'Year 1 (2027)' : 'Year 2 (2028)';
-
-        plan.push({
-          day: d,
-          isoDate,
-          monthKey,
-          monthLabel,
-          formattedDate,
-          bible: formatChapterRange(dayChapters),
-          egwCode: meta.code,
-          egwEra: era,
-          egwBook: meta.book,
-          egwRange: `${meta.code} pp. ${pStart}-${pEnd}${isCatchUp ? ' (Catch-up)' : ''}`,
-          egwPages: pEnd - pStart + 1
-        });
-      }
+      });
 
       return plan;
     }
