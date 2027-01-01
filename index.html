@@ -233,7 +233,8 @@
           <option value="all">All Books / Eras</option>
           <option value="PP">Patriarchs &amp; Prophets (PP)</option>
           <option value="PK">Prophets &amp; Kings (PK)</option>
-          <option value="DA_COL">Desire of Ages &amp; Object Lessons</option>
+          <option value="DA">The Desire of Ages (DA)</option>
+          <option value="COL">Christ's Object Lessons (COL)</option>
           <option value="AA">Acts of the Apostles (AA)</option>
           <option value="GC">The Great Controversy (GC)</option>
         </select>
@@ -714,11 +715,7 @@
       const status = statusFilter.value;
 
       return PLAN.filter(item => {
-        if (era === 'DA_COL') {
-          if (item.egwEra !== 'DA' && item.egwEra !== 'COL') return false;
-        } else if (era !== 'all' && item.egwEra !== era) {
-          return false;
-        }
+        if (era !== 'all' && item.egwEra !== era) return false;
         if (month !== 'all' && item.monthKey !== month) return false;
 
         const done = isDayComplete(item.day);
