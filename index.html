@@ -714,7 +714,11 @@
       const status = statusFilter.value;
 
       return PLAN.filter(item => {
-        if (era !== 'all' && item.egwEra !== era) return false;
+        if (era === 'DA_COL') {
+          if (item.egwEra !== 'DA' && item.egwEra !== 'COL') return false;
+        } else if (era !== 'all' && item.egwEra !== era) {
+          return false;
+        }
         if (month !== 'all' && item.monthKey !== month) return false;
 
         const done = isDayComplete(item.day);
