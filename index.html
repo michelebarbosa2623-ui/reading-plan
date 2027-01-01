@@ -954,122 +954,142 @@
 <script>
 (function () {
   const STORAGE_KEY = 'reading_plan_lang';
-  const DICT = [
-    // Title & UI labels
-    ['2-Year Chronological Bible & EGW Reading Plan (2027–2028)', 'Plano de Leitura Cronológico da Bíblia e EGW — 2 Anos (2027–2028)'],
-    ['2-Year Chronological Bible & EGW Reading Plan', 'Plano de Leitura Cronológico da Bíblia e EGW (2 Anos)'],
-    ['Chronological Bible', 'Bíblia Cronológica'],
-    ['Reading Plan', 'Plano de Leitura'],
-    ['Daily Reading', 'Leitura Diária'],
-    ['Completed', 'Concluído'],
-    ['Progress', 'Progresso'],
-    ['Streak', 'Sequência'],
-    ['Days', 'Dias'],
-    ['Day ', 'Dia '],
-    ['Notes', 'Anotações'],
-    ['Add a note...', 'Adicionar uma anotação...'],
-    ['Export Backup', 'Exportar Backup'],
-    ['Import Backup', 'Importar Backup'],
-    ['Reset Progress', 'Redefinir Progresso'],
-    ['Dark Mode', 'Modo Escuro'],
-    ['Light Mode', 'Modo Claro'],
+
+  // Exact phrases first (case-insensitive matching via word boundaries)
+  const PHRASES = [
+    ['2-Year Chronological Bible & EGW Reading Plan (2027–2028)', 'Plano de Leitura Cronológico da Bíblia e EGW (2027–2028)'],
+    ['2-Year Reading Plan', 'Plano de Leitura de 2 Anos'],
+    ['Chronological Bible & EGW', 'Bíblia Cronológica e EGW'],
+    ['Jump to Today', 'Ir para Hoje'],
+    ['Next Unread', 'Próxima Não Lida'],
+    ['All Books / Eras', 'Todos os Livros / Épocas'],
+    ['All Months (2027–2028)', 'Todos os Meses (2027–2028)'],
+    ['Status: All Days', 'Status: Todos os Dias'],
+    ['Showing', 'Mostrando'],
+    ['of 731 days', 'de 731 dias'],
+    ['Reset filters', 'Limpar filtros'],
+    ['YOUR PROGRESS', 'SEU PROGRESSO'],
+    ['complete', 'concluído'],
+    ['days completed', 'dias concluídos'],
+    ['Overall Plan (Bible + EGW)', 'Plano Geral (Bíblia + EGW)'],
+    ['Bible Reading', 'Leitura Bíblica'],
+    ['EGW Books', 'Livros de EGW'],
+    ['chapters', 'capítulos'],
+    ['pages', 'páginas'],
+    ['STREAK', 'SEQUÊNCIA'],
+    ['Backup', 'Backup'],
+    ['Notes', 'Notas'],
+    ['Day', 'Dia'],
+    ['days', 'dias'],
     ['Today', 'Hoje'],
     ['Bible', 'Bíblia'],
-    ['Pages', 'Páginas'],
-    ['Chapters', 'Capítulos'],
-    ['pp. ', 'p. '],
 
-    // Months
+    // Months & weekdays
     ['January', 'Janeiro'], ['February', 'Fevereiro'], ['March', 'Março'],
     ['April', 'Abril'], ['May', 'Maio'], ['June', 'Junho'],
     ['July', 'Julho'], ['August', 'Agosto'], ['September', 'Setembro'],
     ['October', 'Outubro'], ['November', 'Novembro'], ['December', 'Dezembro'],
+    ['Jan', 'Jan'], ['Feb', 'Fev'], ['Mar', 'Mar'], ['Apr', 'Abr'],
+    ['May', 'Mai'], ['Jun', 'Jun'], ['Jul', 'Jul'], ['Aug', 'Ago'],
+    ['Sep', 'Set'], ['Oct', 'Out'], ['Nov', 'Nov'], ['Dec', 'Dez'],
+    ['Sun', 'Dom'], ['Mon', 'Seg'], ['Tue', 'Ter'], ['Wed', 'Qua'],
+    ['Thu', 'Qui'], ['Fri', 'Sex'], ['Sat', 'Sáb'],
 
-    // EGW Conflict of the Ages Series
+    // EGW titles (including the common typo in your plan)
+    ['PATRIARCHS AND PROPHETS', 'PATRIARCAS E PROFETAS'],
+    ['PATRIARCHS AND PROPHETS', 'PATRIARCAS E PROFETAS'],
     ['Patriarchs and Prophets', 'Patriarcas e Profetas'],
     ['Prophets and Kings', 'Profetas e Reis'],
     ['The Desire of Ages', 'O Desejado de Todas as Nações'],
-    ['Desire of Ages', 'O Desejado de Todas as Nações'],
     ['The Acts of the Apostles', 'Atos dos Apóstolos'],
-    ['Acts of the Apostles', 'Atos dos Apóstolos'],
     ['The Great Controversy', 'O Grande Conflito'],
-    ['Great Controversy', 'O Grande Conflito'],
 
-    // Bible Books (Old & New Testament)
+    // Core Bible books
     ['Genesis', 'Gênesis'], ['Exodus', 'Êxodo'], ['Leviticus', 'Levítico'],
     ['Numbers', 'Números'], ['Deuteronomy', 'Deuteronômio'], ['Joshua', 'Josué'],
-    ['Judges', 'Juízes'], ['Ruth', 'Rute'],
-    ['1 Samuel', '1 Samuel'], ['2 Samuel', '2 Samuel'],
-    ['1 Kings', '1 Reis'], ['2 Kings', '2 Reis'],
-    ['1 Chronicles', '1 Crônicas'], ['2 Chronicles', '2 Crônicas'],
-    ['Ezra', 'Esdras'], ['Nehemiah', 'Neemias'], ['Esther', 'Ester'],
-    ['Job', 'Jó'], ['Psalms', 'Salmos'], ['Psalm', 'Salmo'],
-    ['Proverbs', 'Provérbios'], ['Ecclesiastes', 'Eclesiastes'],
-    ['Song of Solomon', 'Cânticos'], ['Song of Songs', 'Cânticos'],
-    ['Isaiah', 'Isaías'], ['Jeremiah', 'Jeremias'], ['Lamentations', 'Lamentações'],
-    ['Ezekiel', 'Ezequiel'], ['Daniel', 'Daniel'], ['Hosea', 'Oséias'],
-    ['Joel', 'Joel'], ['Amos', 'Amós'], ['Obadiah', 'Obadias'],
-    ['Jonah', 'Jonas'], ['Micah', 'Miquéias'], ['Nahum', 'Naum'],
+    ['Judges', 'Juízes'], ['Ruth', 'Rute'], ['1 Samuel', '1 Samuel'], ['2 Samuel', '2 Samuel'],
+    ['1 Kings', '1 Reis'], ['2 Kings', '2 Reis'], ['1 Chronicles', '1 Crônicas'],
+    ['2 Chronicles', '2 Crônicas'], ['Ezra', 'Esdras'], ['Nehemiah', 'Neemias'],
+    ['Esther', 'Ester'], ['Job', 'Jó'], ['Psalms', 'Salmos'], ['Proverbs', 'Provérbios'],
+    ['Ecclesiastes', 'Eclesiastes'], ['Song of Solomon', 'Cânticos'], ['Isaiah', 'Isaías'],
+    ['Jeremiah', 'Jeremias'], ['Lamentations', 'Lamentações'], ['Ezekiel', 'Ezequiel'],
+    ['Daniel', 'Daniel'], ['Hosea', 'Oséias'], ['Joel', 'Joel'], ['Amos', 'Amós'],
+    ['Obadiah', 'Obadias'], ['Jonah', 'Jonas'], ['Micah', 'Miquéias'], ['Nahum', 'Naum'],
     ['Habakkuk', 'Habacuque'], ['Zephaniah', 'Sofonias'], ['Haggai', 'Ageu'],
-    ['Zechariah', 'Zacarias'], ['Malachi', 'Malaquias'],
-    ['Matthew', 'Mateus'], ['Mark', 'Marcos'], ['Luke', 'Lucas'],
-    ['John', 'João'], ['Acts', 'Atos'], ['Romans', 'Romanos'],
-    ['1 Corinthians', '1 Coríntios'], ['2 Corinthians', '2 Coríntios'],
-    ['Galatians', 'Gálatas'], ['Ephesians', 'Efésios'],
-    ['Philippians', 'Filipenses'], ['Colossians', 'Colossenses'],
-    ['1 Thessalonians', '1 Tessalonicenses'], ['2 Thessalonians', '2 Tessalonicenses'],
-    ['1 Timothy', '1 Timóteo'], ['2 Timothy', '2 Timóteo'],
-    ['Titus', 'Tito'], ['Philemon', 'Filemom'], ['Hebrews', 'Hebreus'],
-    ['James', 'Tiago'], ['1 Peter', '1 Pedro'], ['2 Peter', '2 Pedro'],
-    ['1 John', '1 João'], ['2 John', '2 João'], ['3 John', '3 João'],
-    ['Jude', 'Judas'], ['Revelation', 'Apocalipse']
+    ['Zechariah', 'Zacarias'], ['Malachi', 'Malaquias'], ['Matthew', 'Mateus'],
+    ['Mark', 'Marcos'], ['Luke', 'Lucas'], ['John', 'João'], ['Acts', 'Atos'],
+    ['Romans', 'Romanos'], ['1 Corinthians', '1 Coríntios'], ['2 Corinthians', '2 Coríntios'],
+    ['Galatians', 'Gálatas'], ['Ephesians', 'Efésios'], ['Philippians', 'Filipenses'],
+    ['Colossians', 'Colossenses'], ['1 Thessalonians', '1 Tessalonicenses'],
+    ['2 Thessalonians', '2 Tessalonicenses'], ['1 Timothy', '1 Timóteo'],
+    ['2 Timothy', '2 Timóteo'], ['Titus', 'Tito'], ['Philemon', 'Filemom'],
+    ['Hebrews', 'Hebreus'], ['James', 'Tiago'], ['1 Peter', '1 Pedro'],
+    ['2 Peter', '2 Pedro'], ['1 John', '1 João'], ['2 John', '2 João'],
+    ['3 John', '3 João'], ['Jude', 'Judas'], ['Revelation', 'Apocalipse']
   ];
 
-  // Keep longest phrases first so "1 John" matches before "John"
-  const sortedDict = [...DICT].sort((a, b) => b[0].length - a[0].length);
-  const originalTextMap = new WeakMap();
+  const sorted = [...PHRASES].sort((a, b) => b[0].length - a[0].length);
+  const originals = new WeakMap();
+  const attrOriginals = new WeakMap();
 
-  function translateTextNodes(lang) {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function applyDictionary(text) {
+    let out = text;
+    for (const [en, pt] of sorted) {
+      const re = new RegExp(`(?<!\\p{L})${escapeRegex(en)}(?!\\p{L})`, 'giu');
+      out = out.replace(re, (match) => {
+        if (match === match.toUpperCase()) return pt.toUpperCase();
+        if (match[0] === match[0].toUpperCase()) {
+          return pt.charAt(0).toUpperCase() + pt.slice(1);
+        }
+        return pt;
+      });
+    }
+    return out;
+  }
+
+  function translatePage(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
-      if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT'].includes(parent.tagName)) continue;
+      if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) continue;
       if (parent.closest('#lang-toggle-btn')) continue;
 
-      if (!originalTextMap.has(node)) {
-        originalTextMap.set(node, node.nodeValue);
-      }
-      const base = originalTextMap.get(node);
-      if (lang === 'en') {
-        node.nodeValue = base;
-      } else {
-        let updated = base;
-        for (const [en, pt] of sortedDict) {
-          if (updated.includes(en)) {
-            updated = updated.split(en).join(pt);
-          }
-        }
-        node.nodeValue = updated;
-      }
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      const base = originals.get(node);
+      node.nodeValue = lang === 'pt' ? applyDictionary(base) : base;
     }
-    document.querySelectorAll('#lang-toggle-btn [data-lang]').forEach(el => {
+
+    // Also translate search/input placeholders
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+      if (!attrOriginals.has(el)) attrOriginals.set(el, el.getAttribute('placeholder'));
+      const base = attrOriginals.get(el);
+      el.setAttribute('placeholder', lang === 'pt' ? applyDictionary(base) : base);
+    });
+
+    document.querySelectorAll('#lang-toggle-btn [data-lang]').forEach((el) => {
       el.classList.toggle('active', el.getAttribute('data-lang') === lang);
     });
     document.documentElement.lang = lang;
   }
 
-  let currentLang = localStorage.getItem(STORAGE_KEY) || 'en';
-  document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'pt' : 'en';
-    localStorage.setItem(STORAGE_KEY, currentLang);
-    translateTextNodes(currentLang);
-  });
+  let lang = localStorage.getItem(STORAGE_KEY) || 'en';
+  const btn = document.getElementById('lang-toggle-btn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'pt' : 'en';
+      localStorage.setItem(STORAGE_KEY, lang);
+      translatePage(lang);
+    });
+  }
 
-  // Apply saved language on load and re-apply whenever the app renders a new month/view
-  translateTextNodes(currentLang);
+  translatePage(lang);
   const observer = new MutationObserver(() => {
-    if (currentLang === 'pt') translateTextNodes('pt');
+    if (lang === 'pt') translatePage('pt');
   });
   observer.observe(document.body, { childList: true, subtree: true });
 })();
