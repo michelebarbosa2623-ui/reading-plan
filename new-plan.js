@@ -81,6 +81,43 @@
   const label = document.getElementById('egw-count-label').previousElementSibling;
   label.lastChild.textContent = ` EGW Books (${pages.toLocaleString('en-US')} pages) `;
 
+  // One-tap reading links, and chapters instead of page numbers in Portuguese
+  const isPT = () => localStorage.getItem('reading_plan_lang') === 'pt';
+  const refs = s => [...s.matchAll(/(PP|PK|DA|COL|AA|GC) ch\. (\d+)/g)].map(m => m[1] + ' ' + m[2]);
+  const total = {}, seen = {};
+  const parts = DATA.map(r => refs(r[1]).map(k => { total[k] = (total[k] || 0) + 1; seen[k] = total[k]; return [k, total[k]]; }));
+  const PT_BOOKS = {PP:'Patriarcas e Profetas', PK:'Profetas e Reis', DA:'O Desejado de Todas as Nações', COL:'Parábolas de Jesus', AA:'Atos dos Apóstolos', GC:'O Grande Conflito'};
+  const linked = createCardHTML;
+  createCardHTML = item => {
+    const pt = isPT(), box = document.createElement('template');
+    box.innerHTML = linked(item);
+    const addLink = (type, url, text) => {
+      const input = box.content.querySelector(`input[data-type="${type}"]`);
+      if (!input) return;
+      const a = document.createElement('a');
+      Object.assign(a, {href: url, target: '_blank', rel: 'noopener', textContent: text, className: 'inline-block mt-1 py-1 text-sm underline text-sage dark:text-emerald-300'});
+      input.closest('label').querySelector('div').appendChild(a);
+    };
+    const passage = item.bible.replace(/(Obadiah|Philemon|2 John|3 John|Jude) 1(?!\d)/g, '$1');
+    addLink('bible', `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passage)}&version=${pt ? 'ARC' : 'KJV'}`, pt ? 'Ler na Bíblia ↗' : 'Read in Bible ↗');
+    addLink('egw', `https://m.egwwritings.org/${pt ? 'pt/folders/245' : 'en/folders/4'}`, pt ? 'Abrir livros de EGW ↗' : 'Open EGW books ↗');
+    const sop = box.content.querySelector('input[data-type="egw"]');
+    if (pt && sop) {
+      const ps = sop.closest('label').querySelectorAll('p');
+      ps[0].textContent = item.codes.map(c => PT_BOOKS[c]).join(' / ');
+      ps[1].textContent = parts[item.day - 1].map(([k, n]) => {
+        const [code, ch] = k.split(' ');
+        return `${({PK:"PR",DA:"DTN",COL:"PJ"})[code] || code} cap. ${ch}` + (total[k] > 1 ? ` (parte ${n} de ${total[k]})` : '');
+      }).join('; ');
+      const badge = box.content.querySelector('[data-toggle-note]').previousElementSibling;
+      if (badge) badge.remove();
+    }
+    return box.innerHTML;
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#lang-toggle-btn')) setTimeout(() => renderList(false));
+  });
+
   updateDashboard();
   renderList(true);
 })();
