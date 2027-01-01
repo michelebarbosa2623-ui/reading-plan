@@ -352,113 +352,46 @@
         console.warn('Could not save state:', e);
       }
     }
-    /*******************************************************************
-        /*******************************************************************
-     * 2. ANCHORED 731-DAY CHRONOLOGICAL SCHEDULE GENERATOR
-     *    - Maps Bible books to matching EGW chapter/page anchors
-     *    - Uses EGW-only catch-up days inside long arcs instead of drift
+       /*******************************************************************
+     * 2. ARC-ANCHORED 731-DAY CHRONOLOGICAL GENERATOR
+     *    - Weaves Psalms into historical eras (allows 2+ books/day)
+     *    - Matches Bible arcs to PP, PK, DA, COL, AA, GC page windows
      *******************************************************************/
-    const CHRONOLOGICAL_BIBLE_BOOKS = [
-      ['Genesis', 50], ['Job', 42], ['Exodus', 40], ['Leviticus', 27],
-      ['Numbers', 36], ['Deuteronomy', 34], ['Joshua', 24], ['Judges', 21],
-      ['Ruth', 4], ['1 Samuel', 31], ['2 Samuel', 24], ['1 Chronicles', 29],
-      ['Psalms', 150], ['1 Kings', 22], ['Proverbs', 31], ['Ecclesiastes', 12],
-      ['Song of Solomon', 8], ['2 Kings', 25], ['2 Chronicles', 36], ['Joel', 3],
-      ['Amos', 9], ['Hosea', 14], ['Jonah', 4], ['Micah', 7], ['Isaiah', 66],
-      ['Nahum', 3], ['Zephaniah', 3], ['Habakkuk', 3], ['Obadiah', 1],
-      ['Jeremiah', 52], ['Lamentations', 5], ['Ezekiel', 48], ['Daniel', 12],
-      ['Ezra', 10], ['Esther', 10], ['Haggai', 2], ['Zechariah', 14],
-      ['Nehemiah', 13], ['Malachi', 4], ['Matthew', 28], ['Mark', 16],
-      ['Luke', 24], ['John', 21], ['Acts', 28], ['James', 5], ['Galatians', 6],
-      ['1 Thessalonians', 5], ['2 Thessalonians', 3], ['1 Corinthians', 16],
-      ['2 Corinthians', 13], ['Romans', 16], ['Ephesians', 6], ['Philippians', 4],
-      ['Colossians', 4], ['Philemon', 1], ['Hebrews', 13], ['1 Timothy', 6],
-      ['2 Timothy', 4], ['Titus', 3], ['1 Peter', 5], ['2 Peter', 3], ['Jude', 1],
-      ['1 John', 5], ['2 John', 1], ['3 John', 1], ['Revelation', 22]
-    ];
-
-    // Approximate EGW Estate page anchors by Bible book (era-aligned)
-    const BOOK_EGW_ANCHORS = {
-      Genesis:         { code: 'PP',  book: 'Patriarchs and Prophets', start: 33,  end: 247 },
-      Job:             { code: 'PP',  book: 'Patriarchs and Prophets', start: 111, end: 130 },
-      Exodus:          { code: 'PP',  book: 'Patriarchs and Prophets', start: 248, end: 373 },
-      Leviticus:       { code: 'PP',  book: 'Patriarchs and Prophets', start: 343, end: 373 },
-      Numbers:         { code: 'PP',  book: 'Patriarchs and Prophets', start: 374, end: 459 },
-      Deuteronomy:     { code: 'PP',  book: 'Patriarchs and Prophets', start: 460, end: 480 },
-      Joshua:          { code: 'PP',  book: 'Patriarchs and Prophets', start: 481, end: 516 },
-      Judges:          { code: 'PP',  book: 'Patriarchs and Prophets', start: 517, end: 567 },
-      Ruth:            { code: 'PP',  book: 'Patriarchs and Prophets', start: 550, end: 567 },
-      '1 Samuel':      { code: 'PP',  book: 'Patriarchs and Prophets', start: 568, end: 690 },
-      '2 Samuel':      { code: 'PP',  book: 'Patriarchs and Prophets', start: 691, end: 745 },
-      '1 Chronicles':  { code: 'PP',  book: 'Patriarchs and Prophets', start: 746, end: 755 },
-
-      Psalms:          { code: 'PK',  book: 'Prophets and Kings',      start: 15,  end: 50  },
-      '1 Kings':       { code: 'PK',  book: 'Prophets and Kings',      start: 15,  end: 245 },
-      Proverbs:        { code: 'PK',  book: 'Prophets and Kings',      start: 35,  end: 58  },
-      Ecclesiastes:    { code: 'PK',  book: 'Prophets and Kings',      start: 50,  end: 86  },
-      'Song of Solomon':{ code: 'PK', book: 'Prophets and Kings',      start: 50,  end: 86  },
-      '2 Kings':       { code: 'PK',  book: 'Prophets and Kings',      start: 221, end: 450 },
-      '2 Chronicles':  { code: 'PK',  book: 'Prophets and Kings',      start: 279, end: 450 },
-      Joel:            { code: 'PK',  book: 'Prophets and Kings',      start: 281, end: 320 },
-      Amos:            { code: 'PK',  book: 'Prophets and Kings',      start: 281, end: 295 },
-      Hosea:           { code: 'PK',  book: 'Prophets and Kings',      start: 296, end: 305 },
-      Jonah:           { code: 'PK',  book: 'Prophets and Kings',      start: 265, end: 278 },
-      Micah:           { code: 'PK',  book: 'Prophets and Kings',      start: 306, end: 378 },
-      Isaiah:          { code: 'PK',  book: 'Prophets and Kings',      start: 306, end: 390 },
-      Nahum:           { code: 'PK',  book: 'Prophets and Kings',      start: 360, end: 378 },
-      Zephaniah:       { code: 'PK',  book: 'Prophets and Kings',      start: 384, end: 398 },
-      Habakkuk:        { code: 'PK',  book: 'Prophets and Kings',      start: 384, end: 410 },
-      Obadiah:         { code: 'PK',  book: 'Prophets and Kings',      start: 430, end: 455 },
-      Jeremiah:        { code: 'PK',  book: 'Prophets and Kings',      start: 405, end: 480 },
-      Lamentations:    { code: 'PK',  book: 'Prophets and Kings',      start: 451, end: 479 },
-      Ezekiel:         { code: 'PK',  book: 'Prophets and Kings',      start: 447, end: 462 },
-      Daniel:          { code: 'PK',  book: 'Prophets and Kings',      start: 481, end: 552 },
-      Ezra:            { code: 'PK',  book: 'Prophets and Kings',      start: 553, end: 628 },
-      Esther:          { code: 'PK',  book: 'Prophets and Kings',      start: 598, end: 606 },
-      Haggai:          { code: 'PK',  book: 'Prophets and Kings',      start: 571, end: 579 },
-      Zechariah:       { code: 'PK',  book: 'Prophets and Kings',      start: 573, end: 597 },
-      Nehemiah:        { code: 'PK',  book: 'Prophets and Kings',      start: 629, end: 678 },
-      Malachi:         { code: 'PK',  book: 'Prophets and Kings',      start: 697, end: 716 },
-
-      Matthew:         { code: 'DA',  book: 'The Desire of Ages',      start: 19,  end: 780 },
-      Mark:            { code: 'COL', book: "Christ's Object Lessons", start: 17,  end: 421 },
-      Luke:            { code: 'DA',  book: 'The Desire of Ages',      start: 19,  end: 780 },
-      John:            { code: 'DA',  book: 'The Desire of Ages',      start: 142, end: 805 },
-
-      Acts:            { code: 'AA',  book: 'The Acts of the Apostles',  start: 9,   end: 520 },
-      Romans:          { code: 'AA',  book: 'The Acts of the Apostles',  start: 373, end: 396 },
-      '1 Corinthians': { code: 'AA',  book: 'The Acts of the Apostles',  start: 263, end: 348 },
-      '2 Corinthians': { code: 'AA',  book: 'The Acts of the Apostles',  start: 325, end: 356 },
-      Galatians:       { code: 'AA',  book: 'The Acts of the Apostles',  start: 383, end: 390 },
-      Ephesians:       { code: 'AA',  book: 'The Acts of the Apostles',  start: 397, end: 435 },
-      Philippians:     { code: 'AA',  book: 'The Acts of the Apostles',  start: 431, end: 435 },
-      Colossians:      { code: 'AA',  book: 'The Acts of the Apostles',  start: 431, end: 435 },
-      Philemon:        { code: 'AA',  book: 'The Acts of the Apostles',  start: 456, end: 461 },
-      '1 Thessalonians': { code: 'AA',  book: 'The Acts of the Apostles',  start: 255, end: 262 },
-      '2 Thessalonians': { code: 'AA',  book: 'The Acts of the Apostles',  start: 255, end: 262 },
-      '1 Timothy':     { code: 'AA',  book: 'The Acts of the Apostles',  start: 502, end: 518 },
-      '2 Timothy':     { code: 'AA',  book: 'The Acts of the Apostles',  start: 502, end: 518 },
-      Titus:           { code: 'AA',  book: 'The Acts of the Apostles',  start: 502, end: 518 },
-      Hebrews:         { code: 'AA',  book: 'The Acts of the Apostles',  start: 397, end: 415 },
-      James:           { code: 'AA',  book: 'The Acts of the Apostles',  start: 521, end: 530 },
-      '1 Peter':       { code: 'AA',  book: 'The Acts of the Apostles',  start: 521, end: 536 },
-      '2 Peter':       { code: 'AA',  book: 'The Acts of the Apostles',  start: 521, end: 536 },
-      '1 John':        { code: 'AA',  book: 'The Acts of the Apostles',  start: 539, end: 560 },
-      '2 John':        { code: 'AA',  book: 'The Acts of the Apostles',  start: 539, end: 560 },
-      '3 John':        { code: 'AA',  book: 'The Acts of the Apostles',  start: 539, end: 560 },
-      Jude:            { code: 'AA',  book: 'The Acts of the Apostles',  start: 539, end: 560 },
-
-      Revelation:      { code: 'GC',  book: 'The Great Controversy',   start: 17,  end: 678 }
+    const EGW_BOOKS = {
+      PP:  { code: 'PP',  book: 'Patriarchs and Prophets',  min: 33, max: 755 },
+      PK:  { code: 'PK',  book: 'Prophets and Kings',       min: 15, max: 733 },
+      DA:  { code: 'DA',  book: 'The Desire of Ages',       min: 19, max: 835 },
+      COL: { code: 'COL', book: "Christ's Object Lessons",  min: 17, max: 421 },
+      AA:  { code: 'AA',  book: 'The Acts of the Apostles', min: 9,  max: 602 },
+      GC:  { code: 'GC',  book: 'The Great Controversy',    min: 17, max: 678 }
     };
 
-    function buildBibleChapterList() {
-      const list = [];
-      for (const [book, count] of CHRONOLOGICAL_BIBLE_BOOKS) {
-        for (let ch = 1; ch <= count; ch++) {
-          list.push({ book, ch, count });
+    // Chronological arcs with woven Psalms/wisdom & EGW page windows
+    const CHRONO_ARCS = [
+      { label: 'Creation & Patriarchs',  egw: 'PP',  pStart: 33,  pEnd: 247,  segments: [['Genesis', 1, 50], ['Job', 1, 42]] },
+      { label: 'Exodus & Wilderness',      egw: 'PP',  pStart: 248, pEnd: 480,  segments: [['Exodus', 1, 40], ['Leviticus', 1, 27], ['Numbers', 1, 36], ['Deuteronomy', 1, 34], ['Psalms', 90, 91]] },
+      { label: 'Conquest & Judges',        egw: 'PP',  pStart: 481, pEnd: 567,  segments: [['Joshua', 1, 24], ['Judges', 1, 21], ['Ruth', 1, 4]] },
+      { label: 'Samuel & Early Psalms',    egw: 'PP',  pStart: 568, pEnd: 755,  segments: [['1 Samuel', 1, 31], ['2 Samuel', 1, 24], ['1 Chronicles', 1, 29], ['Psalms', 1, 41]] },
+      { label: 'Solomon & Wisdom',         egw: 'PK',  pStart: 25,  pEnd: 95,   segments: [['1 Kings', 1, 11], ['2 Chronicles', 1, 9], ['Proverbs', 1, 31], ['Ecclesiastes', 1, 12], ['Song of Solomon', 1, 8], ['Psalms', 42, 72]] },
+      { label: 'Kingdom Divided & Elijah',   egw: 'PK',  pStart: 96,  pEnd: 175,  segments: [['1 Kings', 12, 22], ['2 Chronicles', 10, 20], ['Obadiah', 1, 1], ['Joel', 1, 3], ['Psalms', 73, 89]] },
+      { label: 'Elisha & Northern Fall',   egw: 'PK',  pStart: 176, pEnd: 298,  segments: [['2 Kings', 1, 17], ['Jonah', 1, 4], ['Amos', 1, 9], ['Hosea', 1, 14], ['Psalms', 92, 108]] },
+      { label: 'Hezekiah, Isaiah & Micah', egw: 'PK',  pStart: 299, pEnd: 398,  segments: [['2 Kings', 18, 21], ['2 Chronicles', 29, 33], ['Micah', 1, 7], ['Isaiah', 1, 66], ['Psalms', 109, 126]] },
+      { label: 'Judah Fall & Exile',       egw: 'PK',  pStart: 399, pEnd: 552,  segments: [['2 Kings', 22, 25], ['2 Chronicles', 34, 36], ['Zephaniah', 1, 3], ['Nahum', 1, 3], ['Habakkuk', 1, 3], ['Jeremiah', 1, 52], ['Lamentations', 1, 5], ['Ezekiel', 1, 48], ['Daniel', 1, 12], ['Psalms', 127, 139]] },
+      { label: 'Return & Restoration',     egw: 'PK',  pStart: 553, pEnd: 733,  segments: [['Ezra', 1, 10], ['Esther', 1, 10], ['Haggai', 1, 2], ['Zechariah', 1, 14], ['Nehemiah', 1, 13], ['Malachi', 1, 4], ['Psalms', 140, 150]] },
+      { label: 'Life of Christ',           egw: 'DA',  pStart: 19,  pEnd: 835,  segments: [['Matthew', 1, 28], ['Mark', 1, 16], ['Luke', 1, 24], ['John', 1, 21]] },
+      { label: 'Parables & Kingdom',       egw: 'COL', pStart: 17,  pEnd: 421,  segments: [['Mark', 4, 4], ['Luke', 10, 18], ['Matthew', 13, 25]] },
+      { label: 'Early Church & Epistles',  egw: 'AA',  pStart: 9,   pEnd: 602,  segments: [['Acts', 1, 28], ['James', 1, 5], ['Galatians', 1, 6], ['1 Thessalonians', 1, 5], ['2 Thessalonians', 1, 3], ['1 Corinthians', 1, 16], ['2 Corinthians', 1, 13], ['Romans', 1, 16], ['Ephesians', 1, 6], ['Philippians', 1, 4], ['Colossians', 1, 4], ['Philemon', 1, 1], ['Hebrews', 1, 13], ['1 Timothy', 1, 6], ['2 Timothy', 1, 4], ['Titus', 1, 3], ['1 Peter', 1, 5], ['2 Peter', 1, 3], ['Jude', 1, 1], ['1 John', 1, 5], ['2 John', 1, 1], ['3 John', 1, 1]] },
+      { label: 'Prophecy & Consummation',  egw: 'GC',  pStart: 17,  pEnd: 678,  segments: [['Revelation', 1, 22]] }
+    ];
+
+    function expandArcChapters(arc) {
+      const out = [];
+      for (const [book, startCh, endCh] of arc.segments) {
+        for (let ch = startCh; ch <= endCh; ch++) {
+          out.push({ book, ch, arc });
         }
       }
-      return list;
+      return out;
     }
 
     function formatChapterRange(chapters) {
@@ -476,8 +409,9 @@
     }
 
     function generatePlan() {
-      const chapters = buildBibleChapterList();
-      const totalChapters = chapters.length;
+      const arcItems = CHRONO_ARCS.map(arc => ({ arc, chapters: expandArcChapters(arc) }));
+      const totalChapters = arcItems.reduce((sum, a) => sum + a.chapters.length, 0);
+
       const plan = [];
       const fullMonthNames = [
         'January', 'February', 'March', 'April', 'May', 'June',
@@ -486,12 +420,22 @@
       const shortWeekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      // Catch-up slots (EGW-only) placed at opener + major transition/long-arc points
       const egwCatchUpDays = new Set([0, 1, 5, 7, 15, 30, 60, 120, 240, 365, 480, 600]);
-      const bibleOnlyIndices = Array.from({ length: TOTAL_DAYS }, (_, i) => i).filter(i => !egwCatchUpDays.has(i));
+      const bibleSlots = TOTAL_DAYS - egwCatchUpDays.size;
 
-      let chapterCursor = 0;
-      let lastAnchorBook = 'Genesis';
+      // Flatten chapters with their arc index & position within that arc
+      const flat = [];
+      arcItems.forEach((entry, arcIdx) => {
+        const len = Math.max(1, entry.chapters.length);
+        entry.chapters.forEach((item, i) => {
+          flat.push({ ...item, arcIdx, arcProgress: i / len });
+        });
+      });
+
+      let cursor = 0;
+      let bibleDayUsed = 0;
+      let lastArcIdx = 0;
+      let lastProgress = 0;
 
       for (let d = 1; d <= TOTAL_DAYS; d++) {
         const idx = d - 1;
@@ -504,25 +448,27 @@
         const isCatchUp = egwCatchUpDays.has(idx);
         let dayChapters = [];
 
-        if (!isCatchUp && chapterCursor < totalChapters) {
-          const remainingBibleSlots = Math.max(1, bibleOnlyIndices.filter(i => i >= idx).length);
-          const remainingChapters = totalChapters - chapterCursor;
-          const take = Math.max(1, Math.ceil(remainingChapters / remainingBibleSlots));
-          dayChapters = chapters.slice(chapterCursor, chapterCursor + take);
-          chapterCursor += dayChapters.length;
-          lastAnchorBook = dayChapters[0].book;
+        if (!isCatchUp && cursor < totalChapters) {
+          const remainingSlots = Math.max(1, bibleSlots - bibleDayUsed);
+          const remainingCh = totalChapters - cursor;
+          const take = Math.max(1, Math.ceil(remainingCh / remainingSlots));
+          dayChapters = flat.slice(cursor, cursor + take);
+          cursor += dayChapters.length;
+          bibleDayUsed += 1;
+
+          // Prefer a narrative book on multi-book days so EGW tracks the story
+          const primary = dayChapters.find(c => c.book !== 'Psalms' && c.book !== 'Proverbs') || dayChapters[0];
+          lastArcIdx = primary.arcIdx;
+          lastProgress = primary.arcProgress;
         }
 
-        const anchor = BOOK_EGW_ANCHORS[lastAnchorBook] || BOOK_EGW_ANCHORS.Genesis;
-        const firstCh = dayChapters[0];
-        const progressRatio = firstCh ? (firstCh.ch - 1) / Math.max(1, firstCh.count) : (isCatchUp ? 0.15 : 0);
-
-        const span = Math.max(1, anchor.end - anchor.start);
+        const arc = CHRONO_ARCS[lastArcIdx] || CHRONO_ARCS[0];
+        const meta = EGW_BOOKS[arc.egw];
+        const span = Math.max(1, arc.pEnd - arc.pStart);
         const windowSize = isCatchUp ? 6 : 5;
-        let pStart = anchor.start + Math.floor(progressRatio * Math.max(0, span - windowSize));
-        if (isCatchUp && d <= 2) pStart = 33; // PP 1 opener (Why Was Sin Permitted?)
-        const pEnd = Math.min(anchor.end, pStart + windowSize - 1);
-
+        let pStart = arc.pStart + Math.floor(lastProgress * Math.max(0, span - windowSize));
+        if (isCatchUp && d <= 2) pStart = 33;
+        const pEnd = Math.min(meta.max, pStart + windowSize - 1);
         const era = dt.getFullYear() === 2027 ? 'Year 1 (2027)' : 'Year 2 (2028)';
 
         plan.push({
@@ -532,10 +478,10 @@
           monthLabel,
           formattedDate,
           bible: formatChapterRange(dayChapters),
-          egwCode: anchor.code,
+          egwCode: meta.code,
           egwEra: era,
-          egwBook: anchor.book,
-          egwRange: `${anchor.code} pp. ${pStart}-${pEnd}${isCatchUp ? ' (Catch-up)' : ''}`,
+          egwBook: meta.book,
+          egwRange: `${meta.code} pp. ${pStart}-${pEnd}${isCatchUp ? ' (Catch-up)' : ''}`,
           egwPages: pEnd - pStart + 1
         });
       }
