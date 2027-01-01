@@ -922,24 +922,32 @@
   <!-- EN / PT Language Toggle -->
 <style>
   #lang-toggle-btn {
-    position: fixed;
-    top: 12px;
-    bottom: 84px;
-    z-index: 9999;
-    display: inline-flex;
-    align-items: center;
+    position: fixed !important;
+    bottom: 92px !important;
+    right: 14px !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    height: 34px !important;
+    max-width: 96px !important;
+    min-width: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     gap: 6px;
-    padding: 6px 12px;
-    border-radius: 9999px;
+    padding: 0 12px !important;
+    border-radius: 9999px !important;
     font-family: Inter, system-ui, sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.03em;
     background: #1e293b;
     color: #f8fafc;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     cursor: pointer;
+    z-index: 99999 !important;
+    white-space: nowrap;
   }
   #lang-toggle-btn:hover { background: #334155; }
   #lang-toggle-btn span.active { color: #fbbf24; }
